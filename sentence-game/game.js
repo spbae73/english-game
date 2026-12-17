@@ -46,6 +46,38 @@ if (fontIncEl) fontIncEl.onclick = function() { applyFontSize(Math.min(180, font
 if (fontResetEl) fontResetEl.onclick = function() { applyFontSize(100); };
 applyFontSize(fontScale);
 
+/* ---------- 소리(TTS): 브라우저 내장 음성 합성, 서버/오디오 파일 필요 없음 ----------
+   red-headed-league.html의 speak()와 같은 설정(en-US, 속도 0.92).
+   켜기/끄기는 두 게임이 같은 localStorage 키(rhl_tts)를 함께 씀 */
+var TTS_KEY = 'rhl_tts', ttsOn = true;
+try { if (localStorage.getItem(TTS_KEY) === 'off') ttsOn = false; } catch(e) {}
+function speak(text, force){
+  try{
+    if(!ttsOn && !force) return;
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function applyTts(on){
+  ttsOn = on;
+  var btn = document.getElementById('ttsToggle');
+  if(btn){
+    btn.textContent = on ? '🔊 소리 켬' : '🔇 소리 끔';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if(!on){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  try { localStorage.setItem(TTS_KEY, on ? 'on' : 'off'); } catch(e) {}
+}
+var ttsToggleEl = document.getElementById('ttsToggle');
+if (ttsToggleEl) {
+  if (!('speechSynthesis' in window)) ttsToggleEl.classList.add('hidden');
+  ttsToggleEl.onclick = function() { applyTts(!ttsOn); };
+}
+applyTts(ttsOn);
+
 var DIFF_PCT={base:0, d30:0.3, d50:0.5};
 
 /* ---------- red-headed-league.html과 동일한 뼈대 정렬 로직 ---------- */
@@ -206,7 +238,9 @@ function render(){
     h+='</div>';
     h+='<div class="hint" id="hint"></div>';
   }else{
-    h+='<div class="done-box"><div class="tag">✓ 완성!</div><div class="ko">'+esc(s.ko)+'</div></div>';
+    h+='<div class="done-box"><div class="tag">✓ 완성!</div>'
+      +'<div style="margin-bottom:.6rem"><button type="button" class="spk" id="spkSent">🔊 이 문장 듣기</button></div>'
+      +'<div class="ko">'+esc(s.ko)+'</div></div>';
   }
   h+='</div>';
 
@@ -251,7 +285,14 @@ function render(){
         selBlank.filled=true;
         tile.used=true;
         selBlank=null;
-        if(isDone()) completed=true;
+        if(isDone()){
+          completed=true;
+          /* 다 채우면 완성된 문장 전체를 읽어준다 */
+          speak(s.t);
+        }else{
+          /* 맞게 채운 단어 하나를 읽어준다 */
+          speak(tile.core);
+        }
         render();
       }else{
         t.classList.add('shake');
@@ -260,6 +301,9 @@ function render(){
       }
     });
   }
+
+  var spkSentEl=document.getElementById('spkSent');
+  if(spkSentEl) spkSentEl.onclick=function(){ speak(s.t, true); };
 
   document.getElementById('prev').onclick=function(){
     if(st.idx>0){st.idx--; loadSentence()}
