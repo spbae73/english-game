@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Red-Headed League — 읽기</title>
+<meta name="claude:search" content="코난 도일의 단편 The Red-Headed League 영어 원문을 대목별로 읽는 개인용 영어 읽기 도구. 단어를 탭하면 뜻과 발음, 문장 구조(뼈대와 의미 덩어리)를 펼쳐 볼 수 있고, 복습 퀴즈와 소리 듣기가 있다. 대화 탭에서는 홈즈, 왓슨 같은 등장인물과 지금 읽은 대목을 두고 영어로 대화하며 더 자연스러운 표현을 배운다. English reading practice, graded reader, Sherlock Holmes.">
 <style>
 :root{
   --ink:#16202b; --paper:#fbfaf7; --muted:#6b7078; --rule:#e1e0da;
@@ -90,6 +91,67 @@ nav a.game{
 .skrow .orig{margin-top:.75rem; padding:.7rem .8rem; background:#f8f6f0; border-left:3px solid var(--brass);
   border-radius:0 6px 6px 0; font-family:var(--read); font-size:1rem; line-height:1.6}
 .skrow .orig .skhit{color:#1959c9; font-weight:700}
+
+/* ---------- 대화 탭 ---------- */
+.tk-pick{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem}
+.tk-pc{display:flex; flex-direction:column; align-items:center; gap:.25rem; text-align:center; background:#fff; border:1px solid var(--rule); border-radius:10px; padding:.6rem .3rem; cursor:pointer; font-family:var(--ui); color:var(--ink)}
+.tk-pc[aria-pressed="true"]{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; background:var(--accent-bg)}
+.tk-pc:disabled{opacity:.38; cursor:default}
+.tk-pc b{font-family:var(--read); font-size:.95rem; font-weight:600}
+.tk-pc span{font-size:.7rem; color:var(--muted); line-height:1.3}
+.tk-av{width:2.1rem; height:2.1rem; border-radius:8px; display:grid; place-items:center; font-family:var(--read); font-weight:700; font-size:1.05rem; color:#1f2a33; flex:none}
+.tk-scene{margin-top:.8rem; background:#fff; border-left:3px solid var(--brass); border-radius:0 8px 8px 0; padding:.65rem .8rem; font-size:.83rem; line-height:1.6; color:#3f4650}
+.tk-tools{display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin-top:.55rem}
+.tk-seg{display:inline-flex; border:1px solid var(--rule); border-radius:999px; overflow:hidden; background:#fff}
+.tk-seg button{background:none; border:0; padding:.28rem .7rem; font-family:var(--ui); font-size:.75rem; color:var(--muted); cursor:pointer}
+.tk-seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.tk-ghost{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font-family:var(--ui); font-size:.75rem; padding:.3rem .2rem}
+.tk-chat{display:flex; flex-direction:column; gap:.75rem; margin-top:1rem}
+.tk-row{display:flex; gap:.5rem; align-items:flex-start}
+.tk-row.me{justify-content:flex-end}
+.tk-bub{max-width:88%; background:#fff; border:1px solid var(--rule); border-radius:3px 12px 12px 12px; padding:.6rem .8rem}
+.tk-row.me .tk-bub{background:var(--accent-bg); border-color:transparent; border-radius:12px 3px 12px 12px}
+.tk-who{font-size:.72rem; font-weight:600; color:var(--accent); margin-bottom:.2rem}
+.tk-bub p{margin:0}
+.tk-en{font-family:var(--read); font-size:1.02rem; line-height:1.55}
+.tk-acts{display:flex; gap:.5rem; align-items:center; margin-top:.35rem; flex-wrap:wrap}
+.tk-link{background:none; border:0; padding:0; color:var(--accent); font-family:var(--ui); font-size:.75rem; font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.tk-ko{margin-top:.45rem; padding-top:.45rem; border-top:1px dashed var(--rule); display:flex; flex-direction:column; gap:.2rem; font-size:.85rem; color:#3f4650}
+.tk-feel{color:var(--muted); font-size:.78rem}
+.tk-phr{list-style:none; margin:.5rem 0 0; padding:0; display:flex; flex-direction:column; gap:.3rem}
+.tk-phr li{display:flex; flex-wrap:wrap; gap:.15rem .55rem; background:var(--brass-bg); border-radius:6px; padding:.3rem .55rem; font-size:.82rem}
+.tk-phr .pe{font-family:var(--read); font-weight:700; color:var(--brass)}
+.tk-phr .pk{color:#5b5132}
+.tk-fix{margin-top:.45rem; padding:.5rem .6rem; border-radius:7px; background:#f7e7e5; font-size:.82rem; display:flex; flex-direction:column; gap:.15rem}
+.tk-fix b{color:#9a3f37; font-size:.72rem}
+.tk-fix .nat{font-family:var(--read); font-weight:700; font-size:.98rem}
+.tk-fix .pat{color:var(--accent); font-weight:600}
+.tk-ok,.tk-rev{margin-top:.35rem; color:var(--accent); font-weight:600; font-size:.75rem}
+.tk-typing{color:var(--muted); font-size:.85rem; font-style:italic}
+.tk-note{background:#f7e7e5; border-radius:8px; padding:.6rem .8rem; font-size:.83rem; line-height:1.6}
+.tk-start{margin-top:1rem}
+.tk-chips{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.9rem}
+.tk-chip{background:#fff; border:1px solid var(--accent); color:var(--ink); border-radius:999px; padding:.4rem .8rem; font-family:var(--read); font-size:.92rem; cursor:pointer; text-align:left}
+.tk-chip:disabled{opacity:.5; cursor:default}
+.tk-comp{display:flex; gap:.4rem; position:sticky; bottom:0; background:var(--paper); padding:.6rem 0 .3rem; margin-top:.5rem}
+.tk-comp input{flex:1; min-width:0; border:1px solid var(--rule); background:#fff; border-radius:8px; padding:.6rem .75rem; font-size:16px; font-family:var(--read); color:var(--ink)}
+.tk-comp input:focus{border-color:var(--accent); outline:none}
+.tk-send{background:var(--accent); color:#fff; border:0; border-radius:8px; padding:0 1rem; font-family:var(--ui); font-size:.85rem; cursor:pointer}
+.tk-send:disabled{opacity:.5; cursor:default}
+.tk-nbbtn{font-family:var(--ui); font-size:.75rem; padding:.3rem .7rem; cursor:pointer; background:#fff; border:1px solid var(--accent); color:var(--accent); border-radius:999px; margin-left:auto}
+.tk-nb{margin-top:.9rem; background:#fff; border:1px solid var(--accent); border-radius:10px; padding:.85rem; display:flex; flex-direction:column; gap:.75rem}
+.tk-nb h3{font-family:var(--read); font-size:.95rem; font-weight:600; margin:0 0 .35rem; color:var(--accent)}
+.tk-nb ul{margin:0; padding-left:1.1rem; font-family:var(--read); font-size:.9rem; display:flex; flex-direction:column; gap:.15rem}
+.tk-lc{border:1px solid var(--rule); border-radius:8px; padding:.45rem .65rem; display:flex; flex-direction:column; gap:.1rem; margin-bottom:.4rem}
+.tk-lr{margin:0; font-size:.82rem; display:flex; gap:.5rem}
+.tk-lr b{flex:none; width:3.2rem; color:var(--muted); font-size:.72rem; font-weight:500; padding-top:.1rem}
+.tk-lr .nat{font-family:var(--read); font-weight:700}
+.tk-lr .pat{color:var(--accent); font-weight:600}
+.tk-lr .why{color:var(--muted)}
+.tk-x{align-self:flex-end; background:none; border:0; color:var(--muted); cursor:pointer; text-decoration:underline; font-size:.72rem; padding:0}
+.tk-small{font-size:.72rem; color:var(--muted)}
+@media (max-width:420px){.tk-pc span{font-size:.66rem}}
+.tk-comp[hidden],.tk-nb[hidden],.tk-ghost[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -110,12 +172,13 @@ nav a.game{
     <button id="tabRead" aria-selected="true">읽기</button>
     <button id="tabSkel" aria-selected="false">뼈대</button>
     <button id="tabQuiz" aria-selected="false">복습</button>
+    <button id="tabTalk" aria-selected="false">대화</button>
     <a class="game" href="word-game/index.html" target="_blank" rel="noopener">단어 게임 ↗</a>
     <a class="game" href="sentence-game/index.html" target="_blank" rel="noopener">문장 완성 게임 ↗</a>
   </nav>
 </header>
 <main id="view"></main>
-<p class="foot">읽던 위치와 글자 크기는 이 브라우저에 저장됩니다.<br>뼈대 탭은 읽기 탭에서 보고 있는 대목만 보여줍니다.<br>복습 탭은 읽은 대목에서만 나옵니다.<br>단어 게임·문장 완성 게임은 새 탭에서 열립니다.</p>
+<p class="foot">읽던 위치와 글자 크기는 이 브라우저에 저장됩니다.<br>뼈대 탭은 읽기 탭에서 보고 있는 대목만 보여줍니다.<br>복습 탭은 읽은 대목에서만 나옵니다.<br>대화 탭은 Claude 앱에서 열었을 때 작동하고, 지금 대목까지만 이야기합니다.<br>단어 게임·문장 완성 게임은 새 탭에서 열립니다.</p>
 </div>
 
 <script id="data" type="application/json">
@@ -2413,7 +2476,7 @@ var DATA=JSON.parse(document.getElementById('data').textContent);
 var SENT=DATA.sentences, PASS=DATA.passages, DICT=DATA.dict, QUIZ=DATA.quiz;
 var TOK=SENT.map(function(s){return s.t.split(/(\s+)/)});
 var view=document.getElementById('view');
-var tabRead=document.getElementById('tabRead'), tabSkel=document.getElementById('tabSkel'), tabQuiz=document.getElementById('tabQuiz');
+var tabRead=document.getElementById('tabRead'), tabSkel=document.getElementById('tabSkel'), tabQuiz=document.getElementById('tabQuiz'), tabTalk=document.getElementById('tabTalk');
 
 var st={p:0,seen:0,tab:'read'};
 try{var raw=localStorage.getItem('rhl');if(raw){var o=JSON.parse(raw);st.p=o.p||0;st.seen=o.seen||0}}catch(e){}
@@ -2676,17 +2739,329 @@ function quizView(totalRead){
   });
 }
 
+/* ---------- 대화: 지금 보고 있는 대목을 두고 등장인물과 영어로 이야기하기 ----------
+   Claude 앱(아티팩트)에서 열었을 때만 작동한다. claude.use('sample')이 없는 곳
+   (GitHub Pages, 로컬 파일)에서는 안내문만 보여준다. 대화 기록은 rhl_talk,
+   정리된 문장은 rhl_talk_log 키에 이 브라우저에만 저장된다. */
+var TALK_APP_URL='https://claude.ai/artifact/W2dRjCpzC6jATpATct7nQq';
+var CHARS=[
+  {id:'holmes',name:'Holmes',full:'Sherlock Holmes',role:'탐정',from:0,color:'#c9d8e6',
+   persona:'Sherlock Holmes, the brilliant consulting detective of 221B Baker Street. Precise, confident, a little theatrical; loves pointing out small details and asking what the other person has observed. Never rude to the Player.'},
+  {id:'watson',name:'Watson',full:'Dr. Watson',role:'홈즈의 친구, 이야기의 화자',from:0,color:'#e6d6b2',
+   persona:'Dr. John Watson, Holmes\'s loyal friend and the narrator of the story. Warm and honest, often as puzzled as the reader, happy to share his impressions and admit what he does not understand yet.'},
+  {id:'wilson',name:'Wilson',full:'Jabez Wilson',role:'빨간 머리 의뢰인',from:0,color:'#f1b78f',
+   persona:'Mr. Jabez Wilson, a stout, slow-thinking, elderly pawnbroker with fiery red hair. Proud of his hair, careful about money, easily flustered, tends to tell things at length.'},
+  {id:'jones',name:'Jones',full:'Peter Jones',role:'런던 경찰청 형사',from:30,color:'#bfcdac',
+   persona:'Peter Jones, an official detective from Scotland Yard. Bluff, practical and a bit self-important, but he respects Holmes. Talks like a down-to-earth policeman.'},
+  {id:'merry',name:'Merryweather',full:'Mr. Merryweather',role:'은행 이사',from:31,color:'#d8c8de',
+   persona:'Mr. Merryweather, a thin, gloomy bank director who would much rather be playing cards tonight. Formal, a little nervous, worried about his bank.'},
+  {id:'clay',name:'Clay',full:'John Clay',role:'붙잡힌 범인',from:40,color:'#cbc6bf',
+   persona:'John Clay, a cool, clever criminal of aristocratic background who has just been caught. Coldly polite and haughty, never loses his composure, insists on being addressed as "sir".'}
+];
+function charById(id){for(var i=0;i<CHARS.length;i++)if(CHARS[i].id===id)return CHARS[i];return CHARS[0]}
+
+var TALK_KEY='rhl_talk',TLOG_KEY='rhl_talk_log';
+var tk={cur:'holmes',level:'easy',conv:{},busy:false,notice:'',nbOpen:false};
+try{
+  var tkRaw=JSON.parse(localStorage.getItem(TALK_KEY)||'null');
+  if(tkRaw&&typeof tkRaw==='object'){
+    if(typeof tkRaw.cur==='string')tk.cur=charById(tkRaw.cur).id;
+    tk.level=tkRaw.level==='norm'?'norm':'easy';
+    if(tkRaw.conv&&typeof tkRaw.conv==='object')tk.conv=tkRaw.conv;
+  }
+}catch(e){}
+function tkSave(){
+  try{
+    var c={};
+    Object.keys(tk.conv).forEach(function(k){var v=tk.conv[k];c[k]={p:v.p,history:v.history.slice(-80),choices:v.choices||[]}});
+    localStorage.setItem(TALK_KEY,JSON.stringify({cur:tk.cur,level:tk.level,conv:c}));
+  }catch(e){}
+}
+var tlog=[];
+try{var tl=JSON.parse(localStorage.getItem(TLOG_KEY)||'[]');if(Array.isArray(tl))tlog=tl.filter(function(x){return x&&typeof x.better==='string'})}catch(e){}
+function tlogSave(){try{localStorage.setItem(TLOG_KEY,JSON.stringify(tlog))}catch(e){}}
+
+var samplePromise=null;
+function getSample(){
+  if(!samplePromise){
+    samplePromise=(async function(){
+      try{return (window.claude&&window.claude.use)?await window.claude.use('sample'):null}catch(e){return null}
+    })();
+  }
+  return samplePromise;
+}
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function tkAvatar(c){var a=el('div','tk-av',c.name[0]);a.style.background=c.color;a.setAttribute('aria-hidden','true');return a}
+function passageIds(p){var ids=[],pg=PASS[p];for(var a=0;a<pg.paras.length;a++)for(var b=0;b<pg.paras[a].length;b++)ids.push(pg.paras[a][b]);return ids}
+function passageText(p){return passageIds(p).map(function(si){return SENT[si].t}).join(' ')}
+function tkShuffle(a){return shuffle(a)}
+function framesList(){var out=[];tlog.forEach(function(e){var f=e.pattern||e.better;if(f&&out.indexOf(f)<0)out.push(f)});return out}
+
+function buildPrompt(c,conv,first){
+  var p=conv.p;
+  var sofar=[];for(var i=0;i<=p;i++)sofar.push((i+1)+'. '+PASS[i].title);
+  var recent=conv.history.slice(-12);
+  var lines=(conv.history.length>recent.length?'(earlier part of the chat omitted)\n':'')+recent.map(function(m){return (m.who==='npc'?c.full:'Player')+': '+m.en}).join('\n');
+  var frames=tkShuffle(framesList().slice(0,10)).slice(0,3);
+  var review=frames.length?'The Player is practicing these sentence frames or expressions: '+JSON.stringify(frames)+' (___ marks the part that changes). Give the Player natural reasons to use them in this scene. You may use one in your own line about every second reply when it fits. Never force it, explain it or quiz the Player.\n':'';
+  var lvl=tk.level==='easy'
+    ?'Use simple, common words and 1 or 2 short sentences, under 25 words in total.'
+    :'Use natural spoken English in 2 or 3 sentences, with a light Victorian flavor and an occasional common idiom.';
+  return 'You are role-playing '+c.persona+' This is from Arthur Conan Doyle\'s story "The Red-Headed League" (London, 1890).\n'+
+   'The Player is a Korean adult who is reading this story in English to get better at English. In the role-play the Player is a guest who was present and saw what happened in the current passage below. If your character is not in this passage, you are talking with the Player somewhere else shortly after it, and you know only what your character could know. Talk about what is happening in the passage: react in character, share your view, and ask what the Player noticed or thinks, often ending with a small question. Stay true to the story; do not invent major events. Keep it friendly. '+lvl+'\n'+
+   'NO SPOILERS: the Player has read only up to the current passage. Never reveal, hint at or confirm anything that happens later in the story (anyone\'s true identity or plan, what the League really is, how the case ends). If the Player asks, deflect in character.\n\n'+
+   'Story so far (Korean passage titles):\n'+sofar.join('\n')+'\n\n'+
+   'Current passage (#'+(p+1)+'):\n"""'+passageText(p)+'"""\n\n'+
+   review+
+   (first?'Start the conversation now with your first line to the Player, tied to the current passage. "fix" must be null and "used" null.\n\n':'Conversation so far:\n'+lines+'\n\n')+
+   'Return ONLY a JSON object, with no markdown and no extra text, using these keys:\n'+
+   '"reply": the character\'s next line in English.\n'+
+   '"reply_ko": a natural Korean translation of the reply.\n'+
+   '"feel": one short Korean sentence about the tone and what the character means, linked to the story if useful.\n'+
+   '"fix": '+(first?'null.':'for the Player\'s last message: null only if it is already exactly what a native speaker would say; otherwise an object {"better": what a native speaker would most commonly say here in everyday spoken English (modern English, not Victorian), "better_ko": its Korean meaning, "topic": a Korean label of 2 to 4 words for what the sentence does (for example 의견 말하기, 추측하기, 질문하기), "alt": a second common way to say it or null, "pattern": a short reusable template from the better version with ___ for the part that can change, or null, "why": one short Korean sentence on how the Player\'s wording differs (textbook-like, Konglish, too formal, wrong word, grammar)}. Do not merely fix grammar: if it is correct but stiff, still give the everyday version. If the Player wrote Korean, give the English for it.')+'\n'+
+   '"phrases": an array of 0 to 2 objects {"en": a useful expression from the reply or from the current passage, "ko": its Korean meaning}.\n'+
+   '"used": the practiced frame you worked into the reply, or null.\n'+
+   '"choices": an array of exactly 3 short English replies the Player could say next, different in tone: one simple, one giving an opinion about the story, one asking a question. If practice frames were given above, build at least two of them on those frames.';
+}
+
+function addCorrection(mine,fix){
+  if(!fix||!fix.better)return;
+  var low=fix.better.toLowerCase();
+  if(tlog.some(function(e){return e.better.toLowerCase()===low}))return;
+  tlog.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),topic:fix.topic||'기타',mine:mine||'',better:fix.better,better_ko:fix.better_ko||'',alt:fix.alt||'',pattern:fix.pattern||'',why:fix.why||'',ts:Date.now()});
+  if(tlog.length>200)tlog.length=200;
+  tlogSave();
+}
+
+function cleanReply(r){
+  return {
+    en:String(r.reply),ko:String(r.reply_ko||''),feel:String(r.feel||''),
+    phrases:Array.isArray(r.phrases)?r.phrases.filter(function(x){return x&&typeof x.en==='string'}).slice(0,2).map(function(x){return {en:x.en,ko:String(x.ko||'')}}):[],
+    used:(typeof r.used==='string'&&r.used.trim()&&r.used.length<90)?r.used.trim():''
+  };
+}
+function cleanChoices(r){return Array.isArray(r.choices)?r.choices.filter(function(x){return typeof x==='string'}).slice(0,3):[]}
+function errNotice(e){
+  var code=e&&e.code;
+  return code==='unavailable'?'unavailable'
+    :code==='not_granted'?'대화를 하려면 Claude 사용을 허용해 주세요.'
+    :code==='rate_limited'?'잠깐 쉬었다가 다시 보내 주세요. 요청이 너무 많았어요.'
+    :'답을 받지 못했어요. 다시 시도해 보세요.';
+}
+
+async function tkStart(){
+  if(tk.busy)return;
+  var c=charById(tk.cur);
+  var conv={p:st.p,history:[],choices:[]};
+  tk.busy=true;tk.notice='';drawTalk();
+  try{
+    var sample=await getSample();
+    if(!sample)throw {code:'unavailable'};
+    var r=await sample.json(buildPrompt(c,conv,true),{cache:false,modelTier:'quick'});
+    if(!r||typeof r.reply!=='string')throw {code:'bad'};
+    var m=cleanReply(r);m.who='npc';
+    conv.history.push(m);conv.choices=cleanChoices(r);
+    tk.conv[c.id]=conv;
+  }catch(e){tk.notice=errNotice(e)}
+  tk.busy=false;tkSave();drawTalk();
+}
+
+async function tkSend(text){
+  text=(text||'').trim();if(!text||tk.busy)return;
+  var c=charById(tk.cur),conv=tk.conv[c.id];if(!conv)return;
+  var prevChoices=conv.choices.slice();
+  var me={who:'me',en:text};
+  conv.history.push(me);conv.choices=[];tk.busy=true;tk.notice='';
+  var inp=document.getElementById('tkMsg');if(inp)inp.value='';
+  drawTalk();
+  try{
+    var sample=await getSample();
+    if(!sample)throw {code:'unavailable'};
+    var r=await sample.json(buildPrompt(c,conv,false),{cache:false,modelTier:'quick'});
+    if(!r||typeof r.reply!=='string')throw {code:'bad'};
+    if(r.fix&&typeof r.fix.better==='string'&&r.fix.better.trim()){
+      me.fix={topic:String(r.fix.topic||'').trim().slice(0,20),better:r.fix.better.trim(),better_ko:String(r.fix.better_ko||''),
+        alt:(typeof r.fix.alt==='string'&&r.fix.alt.trim())?r.fix.alt.trim():'',
+        pattern:(typeof r.fix.pattern==='string'&&r.fix.pattern.trim())?r.fix.pattern.trim():'',why:String(r.fix.why||'')};
+      addCorrection(me.en,me.fix);
+    }else me.ok=true;
+    var m=cleanReply(r);m.who='npc';conv.history.push(m);
+    if(conv.history.length>120)conv.history=conv.history.slice(-100);
+    conv.choices=cleanChoices(r);
+  }catch(e){
+    tk.notice=errNotice(e);
+    conv.history.pop();conv.choices=prevChoices;
+    var inp2=document.getElementById('tkMsg');if(inp2)inp2.value=text;
+  }
+  tk.busy=false;tkSave();drawTalk();
+  var chat=document.getElementById('tkChat');
+  if(chat&&chat.lastElementChild)chat.lastElementChild.scrollIntoView({block:'nearest'});
+}
+
+function talkView(){
+  if(st.p<charById(tk.cur).from)tk.cur='holmes';
+  var pg=PASS[st.p];
+  var h='<div class="meta"><span>'+esc(pg.title)+'</span><span>'+(st.p+1)+' / '+PASS.length+'</span></div>';
+  h+='<div class="tk-pick" id="tkPick"></div>';
+  h+='<div class="tk-scene" id="tkScene"></div>';
+  h+='<div class="tk-tools"><div class="tk-seg" role="group" aria-label="난이도">'
+    +'<button type="button" id="tkEasy">쉬운 말</button><button type="button" id="tkNorm">자연스러운 말</button></div>'
+    +'<button type="button" class="tk-ghost" id="tkReset">이 대목으로 처음부터</button>'
+    +'<button type="button" class="tk-nbbtn" id="tkNbBtn" aria-expanded="false">내 문장 정리 <span id="tkNbCount">0</span></button></div>';
+  h+='<div id="tkNb" class="tk-nb" hidden></div>';
+  h+='<div class="tk-chat" id="tkChat" aria-live="polite"></div>';
+  h+='<div id="tkStartBox"></div>';
+  h+='<div class="tk-chips" id="tkChips"></div>';
+  h+='<form class="tk-comp" id="tkForm" autocomplete="off"><label for="tkMsg" style="position:absolute;left:-9999px">영어로 대답하기</label>'
+    +'<input id="tkMsg" type="text" maxlength="240" placeholder="영어로 대답해 보세요" enterkeyhint="send">'
+    +'<button class="tk-send" id="tkSendBtn" type="submit">보내기</button></form>';
+  view.innerHTML=h;
+  document.getElementById('tkEasy').onclick=function(){tk.level='easy';tkSave();drawTalk()};
+  document.getElementById('tkNorm').onclick=function(){tk.level='norm';tkSave();drawTalk()};
+  document.getElementById('tkReset').onclick=function(){if(!tk.busy)tkStart()};
+  document.getElementById('tkNbBtn').onclick=function(){tk.nbOpen=!tk.nbOpen;drawNotebook()};
+  document.getElementById('tkForm').addEventListener('submit',function(e){e.preventDefault();tkSend(document.getElementById('tkMsg').value)});
+  drawTalk();drawNotebook();
+  getSample().then(function(sm){if(!sm&&!tk.notice){tk.notice='unavailable';drawTalk()}});
+}
+
+function drawTalk(){
+  var chat=document.getElementById('tkChat');if(!chat)return;
+  var c=charById(tk.cur),conv=tk.conv[c.id],current=conv&&conv.p===st.p;
+  /* 인물 고르기 */
+  var pick=document.getElementById('tkPick');pick.replaceChildren();
+  CHARS.forEach(function(ch){
+    var b=el('button','tk-pc');b.type='button';
+    b.setAttribute('aria-pressed',String(ch.id===tk.cur));
+    var locked=st.p<ch.from;
+    b.disabled=locked||tk.busy;
+    b.append(tkAvatar(ch),el('b',null,ch.name),el('span',null,locked?(ch.from+1)+'번째 대목부터':ch.role));
+    b.onclick=function(){tk.cur=ch.id;tk.notice='';tkSave();drawTalk()};
+    pick.append(b);
+  });
+  document.getElementById('tkScene').textContent=c.full+'('+c.role+')와 지금 대목 "'+PASS[st.p].title+'"에 대해 이야기해요. 당신은 이 장면을 함께 본 손님이에요. 아직 읽지 않은 뒷이야기는 나오지 않아요.';
+  document.getElementById('tkEasy').setAttribute('aria-pressed',String(tk.level==='easy'));
+  document.getElementById('tkNorm').setAttribute('aria-pressed',String(tk.level==='norm'));
+  document.getElementById('tkReset').hidden=!conv;
+
+  /* 대화 내용 */
+  chat.replaceChildren();
+  if(conv){
+    if(!current)chat.append(el('p','tk-small','지난번 대화 ('+(conv.p+1)+'번째 대목 "'+PASS[conv.p].title+'")'));
+    conv.history.forEach(function(m){
+      if(m.who==='npc'){
+        var row=el('div','tk-row');row.append(tkAvatar(c));
+        var b=el('div','tk-bub');b.append(el('div','tk-who',c.full),el('p','tk-en',m.en));
+        var acts=el('div','tk-acts');
+        var sp=el('button','spk','🔊');sp.type='button';sp.setAttribute('aria-label','듣기');sp.onclick=function(){speak(m.en)};
+        var t=el('button','tk-link',m.open?'뜻 숨기기':'뜻과 느낌 보기');t.type='button';
+        t.onclick=function(){m.open=!m.open;tkSave();drawTalk()};
+        acts.append(sp,t);b.append(acts);
+        if(m.used)b.append(el('p','tk-rev','연습 중인 표현이 다시 나왔어요: '+m.used));
+        if(m.open){var d=el('div','tk-ko');d.append(el('p',null,m.ko||''),el('p','tk-feel',m.feel||''));b.append(d)}
+        if(m.phrases&&m.phrases.length){
+          var ul=el('ul','tk-phr');
+          m.phrases.forEach(function(p){var li=el('li');li.append(el('span','pe',p.en),el('span','pk',p.ko));ul.append(li)});
+          b.append(ul);
+        }
+        row.append(b);chat.append(row);
+      }else{
+        var row2=el('div','tk-row me'),b2=el('div','tk-bub');b2.append(el('p','tk-en',m.en));
+        if(m.fix){
+          var f=el('div','tk-fix');f.append(el('b',null,'원어민은 이렇게 말해요'),el('span','nat',m.fix.better));
+          if(m.fix.better_ko)f.append(el('span','tk-feel',m.fix.better_ko));
+          if(m.fix.alt)f.append(el('span',null,'또는: '+m.fix.alt));
+          if(m.fix.pattern)f.append(el('span','pat','응용: '+m.fix.pattern));
+          if(m.fix.why)f.append(el('span',null,m.fix.why));
+          var sp2=el('button','spk','🔊 원어민 문장 듣기');sp2.type='button';sp2.style.alignSelf='flex-start';sp2.style.marginTop='.25rem';
+          sp2.onclick=function(){speak(m.fix.better)};f.append(sp2);
+          b2.append(f);
+        }
+        if(m.ok)b2.append(el('p','tk-ok','원어민도 그대로 쓰는 표현이에요.'));
+        row2.append(b2);chat.append(row2);
+      }
+    });
+  }
+  if(tk.busy){var tr=el('div','tk-row');tr.append(tkAvatar(c),el('div','tk-bub tk-typing',c.name+' 말하는 중…'));chat.append(tr)}
+  if(tk.notice){
+    var n=el('div','tk-note');
+    if(tk.notice==='unavailable'){
+      n.append(document.createTextNode('대화 기능은 Claude 앱에서 이 페이지를 열었을 때만 작동해요. '));
+      if(TALK_APP_URL.indexOf('__')<0){var a=el('a',null,'Claude에서 열기');a.href=TALK_APP_URL;a.target='_blank';a.rel='noopener';n.append(a)}
+    }else n.textContent=tk.notice;
+    chat.append(n);
+  }
+
+  /* 시작 버튼 */
+  var sb=document.getElementById('tkStartBox');sb.replaceChildren();
+  if(!current&&!tk.busy){
+    var btn=el('button','full tk-start',conv?'지금 대목('+(st.p+1)+')으로 '+c.name+'와 새로 이야기하기':c.name+'와 이야기 시작하기');
+    btn.type='button';btn.onclick=tkStart;sb.append(btn);
+    sb.append(el('p','hint','읽기 탭에서 대목을 넘기면 그 대목에 맞춰 새 대화를 시작할 수 있어요.'));
+  }
+
+  /* 추천 대답 + 입력창 */
+  var chips=document.getElementById('tkChips');chips.replaceChildren();
+  if(current){
+    conv.choices.forEach(function(t){var b=el('button','tk-chip',t);b.type='button';b.disabled=tk.busy;b.onclick=function(){tkSend(t)};chips.append(b)});
+  }
+  var form=document.getElementById('tkForm');form.hidden=!current;
+  document.getElementById('tkMsg').disabled=tk.busy;
+  document.getElementById('tkSendBtn').disabled=tk.busy;
+  document.getElementById('tkNbCount').textContent=tlog.length;
+}
+
+function drawNotebook(){
+  var nb=document.getElementById('tkNb');if(!nb)return;
+  document.getElementById('tkNbBtn').setAttribute('aria-expanded',String(tk.nbOpen));
+  document.getElementById('tkNbCount').textContent=tlog.length;
+  nb.hidden=!tk.nbOpen;nb.replaceChildren();
+  if(!tk.nbOpen)return;
+  if(!tlog.length){nb.append(el('p','tk-small','아직 정리된 문장이 없어요. 영어로 대답하면 내 문장과 원어민 표현이 여기에 자동으로 모여요.'));return}
+  var pats=[];tlog.forEach(function(e){if(e.pattern&&pats.indexOf(e.pattern)<0)pats.push(e.pattern)});
+  if(pats.length){var s=el('section');s.append(el('h3',null,'자주 쓰는 틀'));var ul=el('ul');pats.slice(0,12).forEach(function(t){ul.append(el('li',null,t))});s.append(ul);nb.append(s)}
+  var groups={},order=[];
+  tlog.forEach(function(e){var k=e.topic||'기타';if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(e)});
+  function line(label,text,cls){var p=el('p','tk-lr');p.append(el('b',null,label),el('span',cls,text));return p}
+  order.forEach(function(k){
+    var s=el('section');s.append(el('h3',null,k));
+    groups[k].forEach(function(e){
+      var card=el('div','tk-lc');
+      if(e.mine)card.append(line('내 문장',e.mine));
+      card.append(line('원어민',e.better+(e.better_ko?' ('+e.better_ko+')':''),'nat'));
+      if(e.alt)card.append(line('또는',e.alt));
+      if(e.pattern)card.append(line('틀',e.pattern,'pat'));
+      if(e.why)card.append(line('차이',e.why,'why'));
+      var x=el('button','tk-x','삭제');x.type='button';
+      x.onclick=function(){tlog=tlog.filter(function(z){return z.id!==e.id});tlogSave();drawNotebook()};
+      card.append(x);s.append(card);
+    });
+    nb.append(s);
+  });
+  var tools=el('div','tk-tools'),cp=el('button','tk-nbbtn','전체 복사'),msg=el('span','tk-small');
+  cp.type='button';cp.style.marginLeft='0';
+  cp.onclick=async function(){
+    var out=[];order.forEach(function(k){out.push('['+k+']');groups[k].forEach(function(e){if(e.mine)out.push('내 문장: '+e.mine);out.push('원어민: '+e.better+(e.better_ko?' ('+e.better_ko+')':''));if(e.alt)out.push('또는: '+e.alt);if(e.pattern)out.push('틀: '+e.pattern);if(e.why)out.push('차이: '+e.why);out.push('')})});
+    try{await navigator.clipboard.writeText(out.join('\n'));msg.textContent='복사했어요.'}catch(err){msg.textContent='여기서는 복사할 수 없어요. 직접 선택해 복사해 주세요.'}
+  };
+  tools.append(cp,msg);nb.append(tools);
+  nb.append(el('p','tk-small','대화하는 동안 자동으로 모여요. 이 브라우저에만 저장돼요.'));
+}
+
 /* ---------- 탭 ---------- */
 function setTab(t){
   st.tab=t;
   tabRead.setAttribute('aria-selected',t==='read');
   tabSkel.setAttribute('aria-selected',t==='skel');
   tabQuiz.setAttribute('aria-selected',t==='quiz');
-  if(t==='read')readView(); else if(t==='skel')skelView(); else startQuiz();
+  tabTalk.setAttribute('aria-selected',t==='talk');
+  if(t==='read')readView(); else if(t==='skel')skelView(); else if(t==='talk')talkView(); else startQuiz();
 }
 tabRead.onclick=function(){setTab('read')};
 tabSkel.onclick=function(){setTab('skel')};
 tabQuiz.onclick=function(){setTab('quiz')};
+tabTalk.onclick=function(){setTab('talk')};
 setTab('read');
 })();
 </script>

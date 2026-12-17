@@ -13,6 +13,14 @@ body{
 .wrap{max-width:34rem; margin:0 auto; padding:1.5rem 1.25rem 4rem}
 header{border-bottom:1px solid var(--rule); padding-bottom:.9rem; margin-bottom:1.25rem}
 .head-top{display:flex; justify-content:space-between; align-items:flex-start; gap:.8rem; flex-wrap:wrap}
+.head-ctrl{display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; flex-shrink:0}
+.tts-toggle{
+  font-family:var(--ui); font-size:.75rem; padding:.3rem .7rem; cursor:pointer; flex-shrink:0;
+  background:#fff; border:1px solid var(--rule); border-radius:999px; color:var(--muted); line-height:1.2;
+}
+.tts-toggle[aria-pressed="true"]{color:var(--accent); border-color:var(--accent); background:var(--accent-bg)}
+.spk{font-family:var(--ui); font-size:.78rem; padding:.2rem .6rem; cursor:pointer; background:none; border:1px solid var(--rule); border-radius:999px; color:var(--ink); line-height:1.5}
+.spk:active{background:var(--accent-bg); border-color:var(--accent)}
 .font-ctrl{display:inline-flex; align-items:center; border:1px solid var(--rule); border-radius:999px; padding:2px; background:#fff; user-select:none; flex-shrink:0}
 .font-ctrl button{
   font-family:var(--ui); font-size:.78rem; font-weight:500; padding:.25rem .55rem; cursor:pointer;
